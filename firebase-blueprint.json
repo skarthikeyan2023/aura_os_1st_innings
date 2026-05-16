@@ -1,0 +1,37 @@
+{
+  "entities": {
+    "match": {
+      "title": "Match",
+      "description": "The current state of the cricket match.",
+      "type": "object",
+      "properties": {
+        "event": { "type": "string" },
+        "intensity": { "type": "number" },
+        "ritual_type": { "type": "string" },
+        "reasoning": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["event", "intensity", "ritual_type"]
+    },
+    "ritual": {
+      "title": "Ritual",
+      "description": "Scheduled ritual triggers",
+      "type": "object",
+      "properties": {
+        "trigger_at": { "type": "number" },
+        "type": { "type": "string" }
+      },
+      "required": ["trigger_at", "type"]
+    }
+  },
+  "firestore": {
+    "/matches/{matchId}": {
+      "schema": "match",
+      "description": "The current match score data."
+    },
+    "/rituals/{ritualId}": {
+      "schema": "ritual",
+      "description": "Ritual triggers for fan devices."
+    }
+  }
+}
